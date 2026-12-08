@@ -22,7 +22,7 @@ Pages are generated from `src/layout.html` + `src/pages/*.html`:
 powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Base "/"
 ```
 
-`-Base` is used only by `404.html` (custom domain or `<user>.github.io` = `/`). All other links are relative.
+Run it from PowerShell (Git Bash rewrites `"/"` into a Windows path). `-Base` is used only by `404.html` (custom domain or `<user>.github.io` = `/`). All other links are relative.
 Text in red dashed boxes (`class="ph"`) is a placeholder that must be filled in before publishing.
 
 Local preview: `powershell -ExecutionPolicy Bypass -File tools\serve.ps1` → http://127.0.0.1:8099/
