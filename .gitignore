@@ -1,0 +1,4 @@
+# Yerel/özel notlar ve ekran görüntüleri: depo herkese açık olacağı için yayımlanmaz
+internal/
+# Yerel araç yapılandırması (makineye özel yol içerir)
+.claude/
