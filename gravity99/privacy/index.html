@@ -37,7 +37,7 @@
 <section class="page-head">
   <div class="wrap">
     <h1 data-i18n="g99pp">Gravity99 — Privacy Policy</h1>
-    <p class="meta"><span data-i18n="upd">Last updated</span>: 2026-12-14 · <span data-i18n="eff">Effective date</span>: 2026-12-14</p>
+    <p class="meta"><span data-i18n="upd">Last updated</span>: 2026-12-15 · <span data-i18n="eff">Effective date</span>: 2026-12-15</p>
   </div>
 </section>
 <div class="wrap prose">
@@ -79,10 +79,10 @@
 <tr><td>Player account</td><td>Created automatically as an <strong>anonymous guest account</strong> (Microsoft PlayFab). No name, e-mail or phone number. Not derived from device or advertising identifiers.</td></tr>
 <tr><td>Score verification and global leaderboard</td><td>Our server (Microsoft Azure) replays each submitted game. Your rank, display name, best score and chosen country are <strong>visible to other players</strong>.</td></tr>
 <tr><td>Hammers (in-game item)</td><td>Your hammer balance is kept on our servers so that gifts, ad rewards and purchases are counted once.</td></tr>
-<tr><td>In-app purchases</td><td>Optional 10-hammer pack, paid through Apple or Google. <strong>We never receive your card or bank details.</strong></td></tr>
+<tr><td>In-app purchases</td><td>Optional 10-hammer pack, paid through Apple or Google. <strong>We never receive your card or bank details.</strong> Unity's purchase component also receives purchase and device data (section 6).</td></tr>
 <tr><td>Ads (Google AdMob)</td><td>Banner, full-screen ad after a lost game and optional rewarded ad. Google's consent tool (UMP) runs before any ad is requested.</td></tr>
 <tr><td>App Tracking Transparency (iOS)</td><td>Not requested. The app does not access the iOS advertising identifier (IDFA).</td></tr>
-<tr><td>Analytics and crash-reporting tools</td><td>None added by us.</td></tr>
+<tr><td>Analytics and crash-reporting tools</td><td>No separate tools added by us. Google's ad software and Unity's purchase component process some usage and diagnostic data (sections 6 and 7).</td></tr>
 <tr><td>Deleting your account</td><td>In the app: <strong>Settings → DELETE ACCOUNT</strong>, or by e-mail (section 12).</td></tr>
 </table>
 <p>The game can be played without an internet connection. Online features (leaderboard, hammer balance, purchases, rewarded ads) need a connection.</p>
@@ -129,6 +129,16 @@
 <li>Refunds are handled by Apple or Google under their rules.</li>
 </ul>
 
+<h3>Unity (purchase component)</h3>
+<p>The app uses <strong>Unity In-App Purchasing</strong>, a component supplied by Unity Technologies ("Unity"), to communicate with the stores. When a purchase is started, paid, completed or fails, including when the store delivers an unfinished purchase again, this component sends a record directly to Unity's servers. According to Unity, this does not depend on your ad consent. The record contains:</p>
+<ul>
+<li><strong>Purchase data:</strong> product, price, currency, quantity, store, time, the store transaction ID, the store's signed purchase proof and, if a purchase fails, the reason.</li>
+<li><strong>Identifiers:</strong> on iOS the identifier for vendors (IDFV); where available, session and installation identifiers created by Unity's software. We do not pass Unity your PlayFab account ID or display name, and our app does not allow the component to collect an advertising identifier.</li>
+<li><strong>Device and app data:</strong> device model, operating system version, language and region settings, storage size, device start time, app version and installation time.</li>
+<li><strong>Approximate location:</strong> Unity states that it may derive your country from the IP address of the request.</li>
+</ul>
+<p>Unity declares that it uses this data to make purchases work (app functionality) and for analytics, and that it is not used for tracking across other companies' apps. It contains no card or bank details. If you never start a purchase and no purchase is waiting to be completed, no purchase record is sent. More information: <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview" rel="noopener">Unity In-App Purchasing: privacy and consent</a>, <a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity Privacy Policy</a>.</p>
+
 <h2 id="en-ads">7. Advertising (Google AdMob) and consent</h2>
 <p>The app is free and shows ads through <strong>Google AdMob</strong> (Google Mobile Ads SDK): a banner at the bottom of the game screen (not on the main menu), a full-screen ad after a game is lost (at most once per game), and an <strong>optional</strong> rewarded ad that you can choose to watch for 2 hammers (at most once per game).</p>
 <h3>Consent first</h3>
@@ -153,13 +163,14 @@
 <tr><td>Microsoft Azure (Microsoft Corporation), Sweden Central</td><td>Processor for us: our server functions and their storage and technical logs</td><td>Account ID, game records, hammer ledger, hashed purchase records, technical logs</td></tr>
 <tr><td>Google (AdMob, UMP)</td><td>Independent controller for ads and consent</td><td>See section 7</td></tr>
 <tr><td>Apple (App Store) / Google (Google Play)</td><td>Independent controllers for distribution, payments and refunds</td><td>See section 6</td></tr>
+<tr><td>Unity (Unity Technologies)</td><td>Third-party provider of the in-app purchase component. According to Unity, it is our processor for most of this data and an independent controller for some of it</td><td>Purchase data, identifiers, device and app data, country (section 6)</td></tr>
 </table>
 
 <h2 id="en-none">9. What we do not do</h2>
 <ul>
 <li>We do not collect or store payment card or bank details.</li>
 <li>No sign-in with e-mail, Apple, Google or social networks; no real name, e-mail or phone number.</li>
-<li>No analytics, attribution or crash-reporting SDKs added by us.</li>
+<li>We have not added separate analytics, attribution or crash-reporting SDKs. (Google's ad software and Unity's purchase component process data as described in sections 6 and 7.)</li>
 <li>No access to contacts, photos, camera, microphone or precise location.</li>
 <li>No chat or messages between players.</li>
 <li>We do not sell your personal data and we do not use it for our own cross-app tracking.</li>
@@ -179,6 +190,7 @@
 <li><strong>Player account, profile, leaderboard entry, hammer balance and transactions, game records, hammer ledger:</strong> kept as long as your account exists, and deleted when you delete your account (section 12).</li>
 <li><strong>Hashed purchase records:</strong> kept after account deletion so that the same store purchase cannot be redeemed again. They contain only one-way hashes, the platform, product ID, state and times.</li>
 <li><strong>Technical logs:</strong> kept for a limited period (by default up to 90 days) and then deleted automatically.</li>
+<li><strong>Unity:</strong> Unity states that it keeps purchase service logs for 30 days and transaction data for as long as it is needed to run the service.</li>
 <li><strong>Google, Apple:</strong> according to their own retention policies.</li>
 <li><strong>E-mails you send us:</strong> kept only as long as needed to handle your request and any follow-up, then deleted.</li>
 </ul>
@@ -188,6 +200,7 @@
 <ul>
 <li>Deletion is permanent: hammers, including purchased hammers, and your leaderboard position are lost and cannot be restored. Refunds for purchases are handled by Apple or Google.</li>
 <li>Hashed purchase records are kept as described in section 11.</li>
+<li>DELETE ACCOUNT does not delete purchase records held by Unity, Apple or Google. Unity accepts deletion requests; you can write to us and we will help you with a request to Unity.</li>
 <li>Without the app, or if you no longer have access to it, you can request deletion by e-mail: see <a href="../../data-deletion/">Data Deletion Request</a>.</li>
 </ul>
 
@@ -206,7 +219,7 @@
 <p>Gravity99 is a general-audience puzzle game and is <strong>not directed at children</strong>. The app does not knowingly collect personal data from children under 13. In the EEA and the UK, if you are below the age at which you can consent to online services in your country (between 13 and 16, depending on the country), please ask a parent or guardian to help you with the ad consent choices and purchases. The app does not mark users as under the age of consent in Google's consent tool. If you believe a child has provided personal data to us, contact us and we will delete it.</p>
 
 <h2 id="en-transfers">15. International transfers</h2>
-<p>Our Azure server functions and their storage run in the Sweden Central region (EU). Microsoft PlayFab, Google and Apple may process data outside your country, including in the United States. Microsoft provides safeguards for transfers it makes as our processor, including EU Standard Contractual Clauses and the EU-U.S. Data Privacy Framework where applicable. Google and Apple are responsible for the safeguards that apply to their own processing (see their privacy policies).</p>
+<p>Our Azure server functions and their storage run in the Sweden Central region (EU). Microsoft PlayFab, Google, Apple and Unity may process data outside your country, including in the United States. Microsoft provides safeguards for transfers it makes as our processor, including EU Standard Contractual Clauses and the EU-U.S. Data Privacy Framework where applicable. Google and Apple are responsible for the safeguards that apply to their own processing; for Unity, see the Unity Privacy Policy.</p>
 
 <h2 id="en-changes">16. Changes and contact</h2>
 <p>We will update this page when the app changes how it handles data, and change the dates at the top. Important changes will be announced before they take effect. Questions: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a> · <a href="../../contact/">Contact &amp; Support</a>.</p>
@@ -246,10 +259,10 @@
 <tr><td>Oyuncu hesabı</td><td>Otomatik olarak <strong>anonim misafir hesabı</strong> açılır (Microsoft PlayFab). Ad, e-posta ya da telefon yok. Cihaz ya da reklam kimliklerinden türetilmez.</td></tr>
 <tr><td>Skor doğrulama ve global sıralama</td><td>Sunucumuz (Microsoft Azure) gönderilen her oyunu yeniden oynatır. Sıranız, görünen adınız, en yüksek skorunuz ve seçtiğiniz ülke <strong>diğer oyunculara görünür</strong>.</td></tr>
 <tr><td>Çekiçler (oyun içi öğe)</td><td>Hediye, reklam ödülü ve satın almaların bir kez sayılması için çekiç bakiyeniz sunucularımızda tutulur.</td></tr>
-<tr><td>Uygulama içi satın alma</td><td>İsteğe bağlı 10 çekiç paketi, Apple ya da Google üzerinden ödenir. <strong>Kart ya da banka bilgilerinizi asla almayız.</strong></td></tr>
+<tr><td>Uygulama içi satın alma</td><td>İsteğe bağlı 10 çekiç paketi, Apple ya da Google üzerinden ödenir. <strong>Kart ya da banka bilgilerinizi asla almayız.</strong> Unity'nin satın alma bileşeni de satın alma ve cihaz verisi alır (bölüm 6).</td></tr>
 <tr><td>Reklam (Google AdMob)</td><td>Banner, kaybedilen oyundan sonra tam ekran reklam ve isteğe bağlı ödüllü reklam. Herhangi bir reklam istenmeden önce Google'ın izin aracı (UMP) çalışır.</td></tr>
 <tr><td>App Tracking Transparency (iOS)</td><td>İzin istenmez. Uygulama iOS reklam kimliğine (IDFA) erişmez.</td></tr>
-<tr><td>Analitik ve çökme raporlama araçları</td><td>Tarafımızdan eklenmiş araç yok.</td></tr>
+<tr><td>Analitik ve çökme raporlama araçları</td><td>Tarafımızdan eklenmiş ayrı bir araç yok. Google'ın reklam yazılımı ve Unity'nin satın alma bileşeni bazı kullanım ve tanılama verilerini işler (bölüm 6 ve 7).</td></tr>
 <tr><td>Hesabı silmek</td><td>Uygulamada: <strong>Ayarlar → HESABI SİL</strong> ya da e-postayla (bölüm 12).</td></tr>
 </table>
 <p>Oyun internet bağlantısı olmadan da oynanabilir. Çevrimiçi özellikler (sıralama, çekiç bakiyesi, satın alma, ödüllü reklam) bağlantı gerektirir.</p>
@@ -296,6 +309,16 @@
 <li>İadeler Apple ya da Google tarafından kendi kurallarına göre yürütülür.</li>
 </ul>
 
+<h3>Unity (satın alma bileşeni)</h3>
+<p>Uygulama mağazalarla iletişim için Unity Technologies ("Unity") tarafından sağlanan <strong>Unity In-App Purchasing</strong> bileşenini kullanır. Bir satın alma başlatıldığında, ödendiğinde, tamamlandığında ya da başarısız olduğunda (mağazanın yarım kalmış bir satın almayı yeniden iletmesi dahil) bu bileşen doğrudan Unity'nin sunucularına bir kayıt gönderir. Unity'ye göre bu gönderim reklam izninize bağlı değildir. Kayıt şunları içerir:</p>
+<ul>
+<li><strong>Satın alma verileri:</strong> ürün, fiyat, para birimi, adet, mağaza, zaman, mağaza işlem kimliği, mağazanın imzalı satın alma kanıtı ve satın alma başarısız olursa nedeni.</li>
+<li><strong>Kimlikler:</strong> iOS'ta satıcı kimliği (IDFV); varsa Unity yazılımının oluşturduğu oturum ve kurulum kimlikleri. Unity'ye PlayFab hesap kimliğinizi ya da görünen adınızı iletmeyiz; uygulamamız bileşenin reklam kimliği toplamasına izin vermez.</li>
+<li><strong>Cihaz ve uygulama verileri:</strong> cihaz modeli, işletim sistemi sürümü, dil ve bölge ayarları, depolama boyutu, cihazın açılış zamanı, uygulama sürümü ve kurulum zamanı.</li>
+<li><strong>Yaklaşık konum:</strong> Unity, isteğin IP adresinden ülkenizi çıkarabileceğini belirtir.</li>
+</ul>
+<p>Unity bu verileri satın almaların çalışması (uygulama işlevi) ve analitik için kullandığını, başka şirketlerin uygulamaları arasında takip için kullanmadığını beyan eder. Kart ya da banka bilgisi içermez. Hiç satın alma başlatmadıysanız ve tamamlanmayı bekleyen bir satın alma yoksa satın alma kaydı gönderilmez. Daha fazla bilgi: <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview" rel="noopener">Unity In-App Purchasing: gizlilik ve izin</a>, <a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity Gizlilik Politikası</a>.</p>
+
 <h2 id="tr-ads">7. Reklam (Google AdMob) ve izin</h2>
 <p>Uygulama ücretsizdir ve <strong>Google AdMob</strong> (Google Mobile Ads SDK) üzerinden reklam gösterir: oyun ekranının altında bir banner (ana menüde değil), kaybedilen oyunun sonunda tam ekran reklam (oyun başına en çok bir kez) ve 2 çekiç karşılığında izlemeyi <strong>kendiniz seçebileceğiniz</strong> ödüllü reklam (oyun başına en çok bir kez).</p>
 <h3>Önce izin</h3>
@@ -320,13 +343,14 @@
 <tr><td>Microsoft Azure (Microsoft Corporation), Sweden Central</td><td>Bizim adımıza veri işleyen: sunucu fonksiyonlarımız, depolaması ve teknik kayıtları</td><td>Hesap kimliği, oyun kayıtları, çekiç işlem defteri, özetlenmiş satın alma kayıtları, teknik kayıtlar</td></tr>
 <tr><td>Google (AdMob, UMP)</td><td>Reklam ve izin için bağımsız veri sorumlusu</td><td>Bölüm 7</td></tr>
 <tr><td>Apple (App Store) / Google (Google Play)</td><td>Dağıtım, ödeme ve iade için bağımsız veri sorumlusu</td><td>Bölüm 6</td></tr>
+<tr><td>Unity (Unity Technologies)</td><td>Uygulama içi satın alma bileşeninin üçüncü taraf sağlayıcısı. Unity'ye göre bu verilerin çoğu için bizim adımıza veri işleyen, bir kısmı için bağımsız veri sorumlusudur</td><td>Satın alma verileri, kimlikler, cihaz ve uygulama verileri, ülke (bölüm 6)</td></tr>
 </table>
 
 <h2 id="tr-none">9. Yapmadıklarımız</h2>
 <ul>
 <li>Ödeme kartı ya da banka bilgisi toplamayız ve saklamayız.</li>
 <li>E-posta, Apple, Google ya da sosyal ağ ile giriş yok; gerçek ad, e-posta ya da telefon numarası yok.</li>
-<li>Tarafımızdan eklenmiş analitik, ilişkilendirme ya da çökme raporlama SDK'sı yok.</li>
+<li>Ayrı bir analitik, ilişkilendirme ya da çökme raporlama SDK'sı eklemedik. (Google'ın reklam yazılımı ve Unity'nin satın alma bileşeni bölüm 6 ve 7'de anlatılan verileri işler.)</li>
 <li>Rehber, fotoğraf, kamera, mikrofon ya da kesin konuma erişim yok.</li>
 <li>Oyuncular arasında sohbet ya da mesajlaşma yok.</li>
 <li>Kişisel verilerinizi satmayız ve kendi uygulamalar arası takibimiz için kullanmayız.</li>
@@ -346,6 +370,7 @@
 <li><strong>Oyuncu hesabı, profil, sıralama kaydı, çekiç bakiyesi ve işlemleri, oyun kayıtları, çekiç işlem defteri:</strong> hesabınız var olduğu sürece saklanır, hesabınızı sildiğinizde silinir (bölüm 12).</li>
 <li><strong>Özetlenmiş satın alma kayıtları:</strong> aynı mağaza satın almasının yeniden kullanılamaması için hesap silindikten sonra da saklanır. Yalnızca tek yönlü özetler, platform, ürün kimliği, durum ve zamanları içerir.</li>
 <li><strong>Teknik kayıtlar:</strong> sınırlı bir süre (varsayılan olarak en çok 90 gün) saklanır, sonra otomatik olarak silinir.</li>
+<li><strong>Unity:</strong> Unity, satın alma hizmeti kayıtlarını 30 gün, işlem verilerini ise hizmeti yürütmek için gerektiği sürece sakladığını belirtir.</li>
 <li><strong>Google, Apple:</strong> kendi saklama politikalarına göre.</li>
 <li><strong>Bize gönderdiğiniz e-postalar:</strong> yalnızca talebinizi ve olası takibini yürütmek için gereken süre boyunca saklanır, sonra silinir.</li>
 </ul>
@@ -355,6 +380,7 @@
 <ul>
 <li>Silme kalıcıdır: satın alınanlar dahil çekiçler ve sıralamadaki yeriniz kaybolur ve geri getirilemez. Satın alma iadeleri Apple ya da Google tarafından yürütülür.</li>
 <li>Özetlenmiş satın alma kayıtları bölüm 11'de anlatıldığı gibi saklanır.</li>
+<li>HESABI SİL; Unity, Apple ya da Google'daki satın alma kayıtlarını silmez. Unity silme taleplerini kabul eder; bize yazarsanız Unity'ye yapılacak talepte yardımcı oluruz.</li>
 <li>Uygulamaya erişiminiz yoksa silmeyi e-postayla isteyebilirsiniz: <a href="../../data-deletion/">Veri Silme Talebi</a>.</li>
 </ul>
 
@@ -373,7 +399,7 @@
 <p>Gravity99 genel kitleye yönelik bir bulmaca oyunudur ve <strong>çocuklara yönelik değildir</strong>. Uygulama 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz. AEA ve Birleşik Krallık'ta, ülkenizde çevrimiçi hizmetlere kendi başınıza rıza verebileceğiniz yaşın (ülkeye göre 13 ile 16 arası) altındaysanız, reklam izni seçimleri ve satın almalar için bir ebeveyninizden ya da vasinizden yardım isteyin. Uygulama, Google'ın izin aracında kullanıcıları izin yaşının altında olarak işaretlemez. Bir çocuğun bize kişisel veri verdiğini düşünüyorsanız bize yazın, silelim.</p>
 
 <h2 id="tr-transfers">15. Yurt dışına aktarım</h2>
-<p>Azure sunucu fonksiyonlarımız ve depolaması Sweden Central bölgesinde (AB) çalışır. Microsoft PlayFab, Google ve Apple verileri ülkeniz dışında, ABD dahil, işleyebilir. Microsoft, bizim adımıza veri işleyen olarak yaptığı aktarımlar için geçerli olduğu ölçüde AB Standart Sözleşme Maddeleri ve AB-ABD Veri Gizliliği Çerçevesi dahil güvenceler sağlar. Google ve Apple kendi işlemeleri için geçerli güvencelerden kendileri sorumludur (bkz. gizlilik politikaları).</p>
+<p>Azure sunucu fonksiyonlarımız ve depolaması Sweden Central bölgesinde (AB) çalışır. Microsoft PlayFab, Google, Apple ve Unity verileri ülkeniz dışında, ABD dahil, işleyebilir. Microsoft, bizim adımıza veri işleyen olarak yaptığı aktarımlar için geçerli olduğu ölçüde AB Standart Sözleşme Maddeleri ve AB-ABD Veri Gizliliği Çerçevesi dahil güvenceler sağlar. Google ve Apple kendi işlemeleri için geçerli güvencelerden kendileri sorumludur; Unity için Unity Gizlilik Politikası'na bakın.</p>
 
 <h2 id="tr-changes">16. Değişiklikler ve iletişim</h2>
 <p>Uygulama verileri işleme biçimini değiştirdiğinde bu sayfayı güncelleyip üstteki tarihleri değiştiririz. Önemli değişiklikleri yürürlüğe girmeden önce duyururuz. Sorular: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a> · <a href="../../contact/">İletişim ve Destek</a>.</p>
@@ -387,9 +413,9 @@
 <li>Lagret spill, beste poengsum og innstillinger lagres på enheten din.</li>
 <li>Appen oppretter automatisk en <strong>anonym gjestekonto</strong> hos Microsoft PlayFab: ingen navn, e-post eller telefonnummer. Du kan velge visningsnavn og land.</li>
 <li>Serveren vår (Microsoft Azure, Sweden Central) kontrollerer hvert innsendt spill. Plassering, visningsnavn, beste poengsum og valgt land er <strong>synlige for andre spillere</strong> i den globale topplisten. Hammerbeholdningen lagres på serverne våre.</li>
-<li>Valgfrie kjøp (10 hammere) betales via Apple eller Google. <strong>Vi mottar aldri kort- eller bankopplysninger.</strong></li>
+<li>Valgfrie kjøp (10 hammere) betales via Apple eller Google. <strong>Vi mottar aldri kort- eller bankopplysninger.</strong> Ved kjøp sender Unitys kjøpskomponent kjøpsdata, enhetsdata og på iOS leverandør-ID-en (IDFV) direkte til Unity, for at kjøp skal fungere og til analyse. Dette skjer uavhengig av annonsesamtykket.</li>
 <li>Annonser via Google AdMob. Før noen annonse hentes, brukes Googles samtykkeverktøy (UMP). Knappene <strong>PERSONVERN</strong> i spillet og <strong>PERSONVERNVALG</strong> i innstillingene lar deg endre valget. Belønningsannonser bekreftes av Googles server direkte til vår server.</li>
-<li>Appen ber ikke om sporingstillatelse (ATT) på iOS og leser ikke IDFA. Ingen analyse- eller krasjrapporteringsverktøy. Appen er ikke rettet mot barn.</li>
+<li>Appen ber ikke om sporingstillatelse (ATT) på iOS og leser ikke IDFA. Vi har ikke lagt til egne analyse- eller krasjrapporteringsverktøy. Appen er ikke rettet mot barn.</li>
 <li>Slett konto og data i appen: <strong>Innstillinger → DELETE ACCOUNT</strong>, eller via <a href="../../data-deletion/">sletteforespørsel</a>. Du kan klage til Datatilsynet. Kontakt: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a>.</li>
 </ul>
 </div>
@@ -399,9 +425,9 @@
 <li>Sparat spel, bästa poäng och inställningar sparas på din enhet.</li>
 <li>Appen skapar automatiskt ett <strong>anonymt gästkonto</strong> hos Microsoft PlayFab: inget namn, ingen e-post eller telefonnummer. Du kan välja visningsnamn och land.</li>
 <li>Vår server (Microsoft Azure, Sweden Central) kontrollerar varje inskickat spel. Placering, visningsnamn, bästa poäng och valt land är <strong>synliga för andra spelare</strong> i den globala topplistan. Hammarsaldot sparas på våra servrar.</li>
-<li>Valfria köp (10 hammare) betalas via Apple eller Google. <strong>Vi tar aldrig emot kort- eller bankuppgifter.</strong></li>
+<li>Valfria köp (10 hammare) betalas via Apple eller Google. <strong>Vi tar aldrig emot kort- eller bankuppgifter.</strong> Vid köp skickar Unitys köpkomponent köpdata, enhetsdata och på iOS leverantörs-ID:t (IDFV) direkt till Unity, för att köp ska fungera och för analys. Det sker oberoende av annonssamtycket.</li>
 <li>Annonser via Google AdMob. Innan någon annons hämtas används Googles samtyckesverktyg (UMP). Knapparna <strong>INTEGRITET</strong> i spelet och <strong>INTEGRITETSALTERNATIV</strong> i inställningarna låter dig ändra valet. Belöningsannonser bekräftas av Googles server direkt till vår server.</li>
-<li>Appen ber inte om spårningstillstånd (ATT) på iOS och läser inte IDFA. Inga analys- eller kraschrapporteringsverktyg. Appen riktar sig inte till barn.</li>
+<li>Appen ber inte om spårningstillstånd (ATT) på iOS och läser inte IDFA. Vi har inte lagt till egna analys- eller kraschrapporteringsverktyg. Appen riktar sig inte till barn.</li>
 <li>Radera konto och data i appen: <strong>Inställningar → DELETE ACCOUNT</strong>, eller via <a href="../../data-deletion/">raderingsbegäran</a>. Du kan klaga hos Integritetsskyddsmyndigheten (IMY). Kontakt: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a>.</li>
 </ul>
 </div>
