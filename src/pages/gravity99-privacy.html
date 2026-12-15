@@ -48,7 +48,7 @@
 <tr><td>Hammers (in-game item)</td><td>Your hammer balance is kept on our servers so that gifts, ad rewards and purchases are counted once.</td></tr>
 <tr><td>In-app purchases</td><td>Optional 10-hammer pack, paid through Apple or Google. <strong>We never receive your card or bank details.</strong> Unity's purchase component also receives purchase and device data (section 6).</td></tr>
 <tr><td>Ads (Google AdMob)</td><td>Banner, full-screen ad after a lost game and optional rewarded ad. Google's consent tool (UMP) runs before any ad is requested.</td></tr>
-<tr><td>App Tracking Transparency (iOS)</td><td>Not requested. The app does not access the iOS advertising identifier (IDFA).</td></tr>
+<tr><td>App Tracking Transparency (iOS)</td><td>On iOS the app asks for Apple's tracking permission before ads start (not if you refused personalised ads in the consent form). Google can use the advertising identifier (IDFA) <strong>only if you allow it</strong>. If you refuse, you can still play, watch ads and earn hammers (section 7).</td></tr>
 <tr><td>Analytics and crash-reporting tools</td><td>No separate tools added by us. Google's ad software and Unity's purchase component process some usage and diagnostic data (sections 6 and 7).</td></tr>
 <tr><td>Deleting your account</td><td>In the app: <strong>Settings → DELETE ACCOUNT</strong>, or by e-mail (section 12).</td></tr>
 </table>
@@ -113,11 +113,18 @@
 <h3>Changing your choice</h3>
 <p>Where privacy choices apply in your region, a <strong>PRIVACY</strong> button appears on the game screen and a <strong>PRIVACY OPTIONS</strong> button in Settings. They reopen Google's privacy options form so you can change or withdraw consent at any time.</p>
 <h3>What Google processes</h3>
-<p>Google, as an independent controller, may collect data through its SDK on your device. According to Google's published data disclosure, this can include your IP address (used, for example, to estimate general location), device and app information, ad interactions, diagnostics and device identifiers: on Android the Android advertising ID and app set ID; on iOS the identifier for vendors (IDFV). Whether ads are personalised depends on your consent choices and Google's policies.</p>
+<p>Google, as an independent controller, may collect data through its SDK on your device. According to Google's published data disclosure, this can include your IP address (used, for example, to estimate general location), device and app information, ad interactions, diagnostics and device identifiers: on Android the Android advertising ID and app set ID; on iOS the identifier for vendors (IDFV) and, only if you allow tracking, the advertising identifier (IDFA). Whether ads are personalised depends on your consent choices and Google's policies.</p>
 <h3>Rewarded ads: server-side verification</h3>
 <p>Before a rewarded ad is shown, our server creates a one-time code for that game. The app passes Google an identifier made of our PlayFab title ID and your PlayFab account ID, together with the game ID and the one-time code. When you finish the ad, <strong>Google's server sends a signed confirmation to our server</strong>, which checks the signature and the code and only then adds 2 hammers. The app itself cannot grant the reward. We do not receive ad-interaction data from Google beyond this confirmation.</p>
 <ul>
-<li><strong>iOS:</strong> the app does not show the App Tracking Transparency prompt and does not access the advertising identifier (IDFA). Ad attribution may use Apple's privacy-preserving SKAdNetwork.</li>
+<li><strong>iOS – App Tracking Transparency:</strong> after Google's consent tool and before ads start, the app shows Apple's system question asking whether it may track your activity across other companies' apps and websites. If you refused personalised ads in the consent form, the question is not shown.
+<ul>
+<li><strong>If you allow:</strong> Google may access the IDFA and, where your consent choices also permit it, use it together with data from other apps and websites to show personalised ads and to measure them.</li>
+<li><strong>If you refuse, or are not asked:</strong> the IDFA is not available to Google or to us. The app turns off ad personalisation and Google's publisher first-party identifier and asks Google for restricted data processing. Google still receives the data needed to deliver, measure and secure ads, such as IP address, device information and ad interactions, and the rewarded-ad identifiers described above.</li>
+<li><strong>Your answer does not affect the game:</strong> the same ads, the same rewarded ad and the same 2 hammers are available either way.</li>
+<li>You can change your answer at any time in iOS <strong>Settings → Privacy &amp; Security → Tracking</strong>. Emirex Games itself does not read or store the IDFA.</li>
+</ul>
+Ad attribution may also use Apple's privacy-preserving SKAdNetwork.</li>
 <li><strong>Android:</strong> the Google Mobile Ads SDK uses the Android advertising ID. You can reset or delete it in your device settings (Settings → Privacy → Ads, or Google → Ads, depending on the device).</li>
 <li>The app tells Google that it is <strong>not</strong> treating the user as under the age of consent (see section 14).</li>
 </ul>
@@ -140,14 +147,14 @@
 <li>We have not added separate analytics, attribution or crash-reporting SDKs. (Google's ad software and Unity's purchase component process data as described in sections 6 and 7.)</li>
 <li>No access to contacts, photos, camera, microphone or precise location.</li>
 <li>No chat or messages between players.</li>
-<li>We do not sell your personal data and we do not use it for our own cross-app tracking.</li>
+<li>We do not sell your personal data for money and we do not use it for our own cross-app tracking. Google may use data for personalised ads across apps and websites only as described in section 7.</li>
 </ul>
 
 <h2 id="en-legal">10. Legal bases (EEA, UK and similar laws)</h2>
 <ul>
 <li><strong>Game, account, leaderboard, hammers and purchases:</strong> needed to provide the game and the features you use, including delivering what you bought (contract).</li>
 <li><strong>Score verification, one-time codes, duplicate-purchase protection and technical logs:</strong> our legitimate interest in fair play, preventing fraud and keeping the service secure.</li>
-<li><strong>Ads:</strong> your <strong>consent</strong>, collected through Google's consent tool, for storing or accessing information on your device and for personalised ads; for non-personalised ads where permitted, our legitimate interest in funding a free game. You can withdraw consent at any time (section 7).</li>
+<li><strong>Ads:</strong> your <strong>consent</strong>, collected through Google's consent tool, for storing or accessing information on your device and for personalised ads (on iOS, Apple's tracking permission is needed in addition); for non-personalised ads where permitted, our legitimate interest in funding a free game. You can withdraw consent at any time (section 7).</li>
 <li><strong>E-mails you send us:</strong> our legitimate interest in answering you, or a legal obligation where it applies.</li>
 </ul>
 
@@ -228,7 +235,7 @@
 <tr><td>Çekiçler (oyun içi öğe)</td><td>Hediye, reklam ödülü ve satın almaların bir kez sayılması için çekiç bakiyeniz sunucularımızda tutulur.</td></tr>
 <tr><td>Uygulama içi satın alma</td><td>İsteğe bağlı 10 çekiç paketi, Apple ya da Google üzerinden ödenir. <strong>Kart ya da banka bilgilerinizi asla almayız.</strong> Unity'nin satın alma bileşeni de satın alma ve cihaz verisi alır (bölüm 6).</td></tr>
 <tr><td>Reklam (Google AdMob)</td><td>Banner, kaybedilen oyundan sonra tam ekran reklam ve isteğe bağlı ödüllü reklam. Herhangi bir reklam istenmeden önce Google'ın izin aracı (UMP) çalışır.</td></tr>
-<tr><td>App Tracking Transparency (iOS)</td><td>İzin istenmez. Uygulama iOS reklam kimliğine (IDFA) erişmez.</td></tr>
+<tr><td>App Tracking Transparency (iOS)</td><td>iOS'ta reklamlar başlamadan önce Apple'ın takip izni sorulur (izin formunda kişiselleştirilmiş reklamı reddettiyseniz sorulmaz). Google, reklam kimliğini (IDFA) <strong>yalnızca izin verirseniz</strong> kullanabilir. İzin vermezseniz de oynayabilir, reklam izleyebilir ve çekiç kazanabilirsiniz (bölüm 7).</td></tr>
 <tr><td>Analitik ve çökme raporlama araçları</td><td>Tarafımızdan eklenmiş ayrı bir araç yok. Google'ın reklam yazılımı ve Unity'nin satın alma bileşeni bazı kullanım ve tanılama verilerini işler (bölüm 6 ve 7).</td></tr>
 <tr><td>Hesabı silmek</td><td>Uygulamada: <strong>Ayarlar → HESABI SİL</strong> ya da e-postayla (bölüm 12).</td></tr>
 </table>
@@ -293,11 +300,18 @@
 <h3>Seçiminizi değiştirmek</h3>
 <p>Bölgenizde gizlilik seçenekleri geçerliyse oyun ekranında <strong>GİZLİLİK</strong>, Ayarlar menüsünde <strong>GİZLİLİK SEÇENEKLERİ</strong> düğmesi görünür. Bu düğmeler Google'ın gizlilik seçenekleri formunu yeniden açar; izninizi istediğiniz zaman değiştirebilir ya da geri alabilirsiniz.</p>
 <h3>Google'ın işlediği veriler</h3>
-<p>Google bağımsız veri sorumlusu olarak SDK'sı üzerinden cihazınızdan veri toplayabilir. Google'ın yayımladığı veri beyanına göre bunlar şunları içerebilir: IP adresiniz (örneğin yaklaşık konumu tahmin etmek için), cihaz ve uygulama bilgileri, reklam etkileşimleri, tanılama verileri ve cihaz kimlikleri (Android'de Android reklam kimliği ve uygulama seti kimliği, iOS'ta satıcı kimliği IDFV). Reklamların kişiselleştirilip kişiselleştirilmeyeceği izin seçimlerinize ve Google'ın politikalarına bağlıdır.</p>
+<p>Google bağımsız veri sorumlusu olarak SDK'sı üzerinden cihazınızdan veri toplayabilir. Google'ın yayımladığı veri beyanına göre bunlar şunları içerebilir: IP adresiniz (örneğin yaklaşık konumu tahmin etmek için), cihaz ve uygulama bilgileri, reklam etkileşimleri, tanılama verileri ve cihaz kimlikleri (Android'de Android reklam kimliği ve uygulama seti kimliği, iOS'ta satıcı kimliği IDFV ve yalnızca takibe izin verirseniz reklam kimliği IDFA). Reklamların kişiselleştirilip kişiselleştirilmeyeceği izin seçimlerinize ve Google'ın politikalarına bağlıdır.</p>
 <h3>Ödüllü reklam: sunucu taraflı doğrulama</h3>
 <p>Ödüllü reklam gösterilmeden önce sunucumuz o oyun için tek kullanımlık bir kod üretir. Uygulama Google'a PlayFab Title kimliğimiz ile PlayFab hesap kimliğinizden oluşan bir tanımlayıcıyı, oyun kimliğini ve tek kullanımlık kodu iletir. Reklamı bitirdiğinizde <strong>Google'ın sunucusu sunucumuza imzalı bir onay gönderir</strong>; sunucumuz imzayı ve kodu kontrol eder ve ancak ondan sonra 2 çekiç ekler. Uygulamanın kendisi ödül veremez. Bu onay dışında Google'dan reklam etkileşimi verisi almayız.</p>
 <ul>
-<li><strong>iOS:</strong> uygulama App Tracking Transparency sorusunu göstermez ve reklam kimliğine (IDFA) erişmez. Reklam ilişkilendirmesi için Apple'ın gizliliği koruyan SKAdNetwork sistemi kullanılabilir.</li>
+<li><strong>iOS – App Tracking Transparency:</strong> Google'ın izin aracından sonra ve reklamlar başlamadan önce uygulama, etkinliğinizin başka şirketlerin uygulama ve web sitelerinde takip edilmesine izin verip vermediğinizi soran Apple sistem sorusunu gösterir. İzin formunda kişiselleştirilmiş reklamı reddettiyseniz bu soru gösterilmez.
+<ul>
+<li><strong>İzin verirseniz:</strong> Google IDFA'ya erişebilir ve izin formundaki seçimleriniz de uygunsa bunu diğer uygulama ve web sitelerinden gelen verilerle birlikte kişiselleştirilmiş reklam göstermek ve reklamları ölçmek için kullanabilir.</li>
+<li><strong>İzin vermezseniz ya da soru gösterilmezse:</strong> IDFA'ya ne Google ne de biz erişebiliriz. Uygulama reklam kişiselleştirmeyi ve Google'ın birinci taraf yayıncı kimliğini kapatır, Google'dan kısıtlı veri işleme ister. Google; IP adresi, cihaz bilgisi ve reklam etkileşimleri gibi reklamı sunmak, ölçmek ve güvenliğini sağlamak için gereken verileri ve yukarıda açıklanan ödüllü reklam tanımlayıcılarını almaya devam eder.</li>
+<li><strong>Yanıtınız oyunu etkilemez:</strong> her iki durumda da aynı reklamlar, aynı ödüllü reklam ve aynı 2 çekiç sunulur.</li>
+<li>Yanıtınızı istediğiniz zaman iOS <strong>Ayarlar → Gizlilik ve Güvenlik → İzleme</strong> bölümünden değiştirebilirsiniz. Emirex Games IDFA'yı okumaz ve saklamaz.</li>
+</ul>
+Reklam ilişkilendirmesi için ayrıca Apple'ın gizliliği koruyan SKAdNetwork sistemi kullanılabilir.</li>
 <li><strong>Android:</strong> Google Mobile Ads SDK, Android reklam kimliğini kullanır. Bu kimliği cihaz ayarlarından sıfırlayabilir ya da silebilirsiniz (cihaza göre Ayarlar → Gizlilik → Reklamlar ya da Google → Reklamlar).</li>
 <li>Uygulama, Google'a kullanıcıyı izin yaşının altında <strong>saymadığını</strong> bildirir (bkz. bölüm 14).</li>
 </ul>
@@ -320,14 +334,14 @@
 <li>Ayrı bir analitik, ilişkilendirme ya da çökme raporlama SDK'sı eklemedik. (Google'ın reklam yazılımı ve Unity'nin satın alma bileşeni bölüm 6 ve 7'de anlatılan verileri işler.)</li>
 <li>Rehber, fotoğraf, kamera, mikrofon ya da kesin konuma erişim yok.</li>
 <li>Oyuncular arasında sohbet ya da mesajlaşma yok.</li>
-<li>Kişisel verilerinizi satmayız ve kendi uygulamalar arası takibimiz için kullanmayız.</li>
+<li>Kişisel verilerinizi para karşılığı satmayız ve kendi uygulamalar arası takibimiz için kullanmayız. Google, verileri uygulamalar ve web siteleri arasında kişiselleştirilmiş reklam için yalnızca bölüm 7'de açıklandığı şekilde kullanabilir.</li>
 </ul>
 
 <h2 id="tr-legal">10. Hukuki dayanaklar (AEA, BK ve benzeri yasalar; KVKK)</h2>
 <ul>
 <li><strong>Oyun, hesap, sıralama, çekiçler ve satın almalar:</strong> oyunu ve kullandığınız özellikleri sunmak, satın aldığınızı teslim etmek için gereklidir (sözleşme).</li>
 <li><strong>Skor doğrulama, tek kullanımlık kodlar, mükerrer satın alma koruması ve teknik kayıtlar:</strong> adil oyun, dolandırıcılığın önlenmesi ve hizmetin güvenliğindeki meşru menfaatimiz.</li>
-<li><strong>Reklamlar:</strong> cihazınızda bilgi saklama ya da bilgiye erişme ve kişiselleştirilmiş reklam için Google'ın izin aracıyla alınan <strong>açık rızanız</strong>; izin verilen yerlerde kişiselleştirilmemiş reklam için ücretsiz bir oyunu finanse etmedeki meşru menfaatimiz. Rızanızı istediğiniz zaman geri alabilirsiniz (bölüm 7).</li>
+<li><strong>Reklamlar:</strong> cihazınızda bilgi saklama ya da bilgiye erişme ve kişiselleştirilmiş reklam için Google'ın izin aracıyla alınan <strong>açık rızanız</strong> (iOS'ta ayrıca Apple'ın takip izni gerekir); izin verilen yerlerde kişiselleştirilmemiş reklam için ücretsiz bir oyunu finanse etmedeki meşru menfaatimiz. Rızanızı istediğiniz zaman geri alabilirsiniz (bölüm 7).</li>
 <li><strong>Bize gönderdiğiniz e-postalar:</strong> size yanıt vermedeki meşru menfaatimiz ya da geçerli olduğu durumlarda yasal yükümlülük.</li>
 </ul>
 
@@ -382,7 +396,8 @@
 <li>Serveren vår (Microsoft Azure, Sweden Central) kontrollerer hvert innsendt spill. Plassering, visningsnavn, beste poengsum og valgt land er <strong>synlige for andre spillere</strong> i den globale topplisten. Hammerbeholdningen lagres på serverne våre.</li>
 <li>Valgfrie kjøp (10 hammere) betales via Apple eller Google. <strong>Vi mottar aldri kort- eller bankopplysninger.</strong> Ved kjøp sender Unitys kjøpskomponent kjøpsdata, enhetsdata og på iOS leverandør-ID-en (IDFV) direkte til Unity, for at kjøp skal fungere og til analyse. Dette skjer uavhengig av annonsesamtykket.</li>
 <li>Annonser via Google AdMob. Før noen annonse hentes, brukes Googles samtykkeverktøy (UMP). Knappene <strong>PERSONVERN</strong> i spillet og <strong>PERSONVERNVALG</strong> i innstillingene lar deg endre valget. Belønningsannonser bekreftes av Googles server direkte til vår server.</li>
-<li>Appen ber ikke om sporingstillatelse (ATT) på iOS og leser ikke IDFA. Vi har ikke lagt til egne analyse- eller krasjrapporteringsverktøy. Appen er ikke rettet mot barn.</li>
+<li>På iOS viser appen Apples spørsmål om sporing (ATT) før annonser starter, med mindre du har avslått persontilpassede annonser i samtykkeskjemaet. Google kan bare bruke IDFA hvis du tillater det. Sier du nei, kan du fortsatt spille, se annonser og få hammere. Du kan endre svaret i iOS-innstillingene.</li>
+<li>Vi har ikke lagt til egne analyse- eller krasjrapporteringsverktøy. Appen er ikke rettet mot barn.</li>
 <li>Slett konto og data i appen: <strong>Innstillinger → DELETE ACCOUNT</strong>, eller via <a href="../../data-deletion/">sletteforespørsel</a>. Du kan klage til Datatilsynet. Kontakt: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a>.</li>
 </ul>
 </div>
@@ -394,7 +409,8 @@
 <li>Vår server (Microsoft Azure, Sweden Central) kontrollerar varje inskickat spel. Placering, visningsnamn, bästa poäng och valt land är <strong>synliga för andra spelare</strong> i den globala topplistan. Hammarsaldot sparas på våra servrar.</li>
 <li>Valfria köp (10 hammare) betalas via Apple eller Google. <strong>Vi tar aldrig emot kort- eller bankuppgifter.</strong> Vid köp skickar Unitys köpkomponent köpdata, enhetsdata och på iOS leverantörs-ID:t (IDFV) direkt till Unity, för att köp ska fungera och för analys. Det sker oberoende av annonssamtycket.</li>
 <li>Annonser via Google AdMob. Innan någon annons hämtas används Googles samtyckesverktyg (UMP). Knapparna <strong>INTEGRITET</strong> i spelet och <strong>INTEGRITETSALTERNATIV</strong> i inställningarna låter dig ändra valet. Belöningsannonser bekräftas av Googles server direkt till vår server.</li>
-<li>Appen ber inte om spårningstillstånd (ATT) på iOS och läser inte IDFA. Vi har inte lagt till egna analys- eller kraschrapporteringsverktyg. Appen riktar sig inte till barn.</li>
+<li>På iOS visar appen Apples fråga om spårning (ATT) innan annonser startar, om du inte har nekat anpassade annonser i samtyckesformuläret. Google kan använda IDFA bara om du tillåter det. Om du säger nej kan du ändå spela, se annonser och få hammare. Du kan ändra svaret i iOS-inställningarna.</li>
+<li>Vi har inte lagt till egna analys- eller kraschrapporteringsverktyg. Appen riktar sig inte till barn.</li>
 <li>Radera konto och data i appen: <strong>Inställningar → DELETE ACCOUNT</strong>, eller via <a href="../../data-deletion/">raderingsbegäran</a>. Du kan klaga hos Integritetsskyddsmyndigheten (IMY). Kontakt: <a href="mailto:emirexgames@outlook.com">emirexgames@outlook.com</a>.</li>
 </ul>
 </div>
